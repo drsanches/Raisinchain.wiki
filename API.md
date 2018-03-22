@@ -8,20 +8,21 @@ Type will be written in brackets - (type).
 
 User API:
 
-Transaction creation:
+Transaction creation (/addtransaction):
 The server gets post request, that contains parameter: Transaction = (Transaction).
 The server returns http status:
 1. 200, if operation was successful,
 2. 400, if user sends wrong body of request (wrong parameter or wrong number of parameters),
 3. 500, if server doesn't work correctly.
 
-Get the chain:
+Get the chain (/getchain):
 The server gets request, that contains optional parameter Hash-code = (String) with hash-code, which is contained by last block in user's chain.
 The server returns:
 1. http code 200 and:
-1.1. whole chain if the server didn't receive the parameter,
-1.2. a part of the chain that the user doesn't have if the server received the parameter.
+    - whole chain if the server didn't receive the parameter,
+    - a part of the chain that the user doesn't have if the server received the parameter.
 2. http code 400, if user sends wrong body of request (wrong parameter or wrong number of parameters).The chain returns (Chain).
+3. http code 404, if user sends hash-code that the chain does not contains.
 
 
 Miner API: 
