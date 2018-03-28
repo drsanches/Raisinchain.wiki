@@ -1,8 +1,8 @@
 Definitions of elements: 
-Type will be written in brackets - (type).
+Type will be written in brackets - (Type).
 1. (Transaction) = (String)
 2. (TransactionsList) = [(Transaction), ...]
-3. (Block) = {"Transactions": (TransactionsList), "Hash-code": (string)}
+3. (Block) = {"Transactions": (TransactionsList), "Hash-code": (String), "Nonce": (Int)}
 4. (Chain) = [(Block), ...]
 
 
