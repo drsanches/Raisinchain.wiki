@@ -27,22 +27,22 @@ The server returns:
 
 Miner API: 
 
-Get the list of transactions: 
+Get the list of transactions (/gettransactions): 
 The server gets request without parameters.
 The server returns: 
 1. http code 200 and the list of transactions,
 2. http code 400, if user sends wrong body of request (wrong number of parameters).The list of transactions returns (TransactionsList).
 
-Mining:The server gets request, that contains several parameters Transaction = (Transaction) with transactions, which server will add to created block; and parameter Block = (Block) with block, where miner wants to connect created block. 
+Mining (/mining):
+The server gets request, that contains several parameters TransactionsList = (TransactionsList) with transactions, which server will add to created block; and parameter Block = (Block) with block, where miner wants to connect created block. 
 The server returnes: 
 1. http status 200 and created block, if operation was successful, 
 2. http status 400, if miner sends wrong body of request (wrong parameter or wrong number of parameters),
 3. http status 500, if server doesn't work correctly.
 
-Block addition:
+Block addition (/addblock):
 The server gets request, that contains parameter Block = (Block) with created block.
 The server returnes http status:
 1. 200, if operation was successful,
-2. 400, if user sends wrong body of request (wrong parameter or wrong 
-number of parameters),
+2. 400, if user sends wrong body of request (wrong parameter or wrong number of parameters),
 3. 500, if server doesn't work correctly.
